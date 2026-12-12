@@ -1,0 +1,71 @@
+name: herman-annotate
+label: Herman Annotate
+kind: platform
+version: 1.0.0
+manifest_version: 2
+license: MIT
+homepage: https://agent-herman.se
+author: Agent Herman / Norin Media
+requires_hermes: ">=1.0.0"
+tags:
+  - annotate
+  - chrome-extension
+  - web-editing
+  - visual-feedback
+description: >
+  Visual website annotation plugin for Hermes 1.0 and Chrome. Point at elements
+  on any website (staging or live), attach reference or replacement images, and
+  dispatch verified edit rounds directly to your Hermes agent — completely
+  platform-agnostic (Astro, WordPress, Joomla, Shopify, OpenCart, Git, MCP, REST).
+provides_tools:
+  - herman_annotate_get_job
+  - herman_annotate_report_item
+  - herman_annotate_complete_job
+python_dependencies:
+  - "cryptography>=42.0.0"
+config_schema:
+  public_url:
+    type: str
+    default: ""
+    description: "Public HTTPS URL of your Herman Annotate endpoint (e.g. https://annotate.example.com). Leave blank for localhost-only use."
+  bind_host:
+    type: str
+    default: "127.0.0.1"
+    description: "Local bind address for the built-in HTTP listener (default 127.0.0.1)."
+  bind_port:
+    type: int
+    default: 8787
+    description: "Local TCP port for the built-in HTTP listener (default 8787)."
+  default_invite_ttl_hours:
+    type: int
+    default: 24
+    description: "Default expiration in hours for exported .herman pairing files (2, 24, 48, or 168)."
+  trust_proxy:
+    type: bool
+    default: false
+    description: "Set true only when running behind a trusted reverse proxy (nginx/Caddy/Cloudflare) that sets X-Forwarded-For."
+  max_attachment_mb:
+    type: int
+    default: 25
+    description: "Maximum size in MiB per uploaded image attachment (1–50)."
+  language:
+    type: str
+    default: "auto"
+    description: "Preferred UI language: auto, en, or sv."
+optional_env:
+  - name: HERMAN_ANNOTATE_PUBLIC_URL
+    description: "Override the public HTTPS endpoint URL written into .herman pairing files"
+    prompt: "Public HTTPS URL (blank for localhost)"
+    password: false
+  - name: HERMAN_ANNOTATE_HOST
+    description: "Bind host for the built-in HTTP listener (default 127.0.0.1)"
+    prompt: "Bind host (default 127.0.0.1)"
+    password: false
+  - name: HERMAN_ANNOTATE_PORT
+    description: "Bind port for the built-in HTTP listener (default 8787)"
+    prompt: "Bind port (default 8787)"
+    password: false
+  - name: HERMAN_ANNOTATE_TRUST_PROXY
+    description: "Set to 1/true when behind a trusted reverse proxy"
+    prompt: "Behind trusted reverse proxy? (true/false)"
+    password: false

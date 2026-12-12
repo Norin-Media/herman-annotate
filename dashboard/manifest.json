@@ -1,0 +1,7 @@
+{
+  "name": "herman-annotate",
+  "label": "Herman Annotate",
+  "description": "Visual webpage annotations and encrypted Chrome extension sync for Hermes 1.0.",
+  "version": "1.0.0",
+  "api": "plugin_api.py"
+}

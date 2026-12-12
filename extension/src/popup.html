@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Herman Annotate</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="ha-head">
+    <span class="ha-brand">
+      <img src="../icons/icon32.png" alt="" width="20" height="20" />
+      <span id="brand-label">Herman Annotate</span>
+    </span>
+    <button id="toggle-settings" type="button" class="ha-link">Settings</button>
+  </header>
+
+  <main class="ha-body">
+    <!-- Active tab status -->
+    <section id="page-section" class="ha-section">
+      <div class="ha-status-row">
+        <div id="page-site" class="ha-status">Checking…</div>
+        <span id="page-env-badge" class="ha-badge" hidden></span>
+      </div>
+      <div id="page-hint" class="ha-muted" hidden></div>
+
+      <div id="page-choice" class="ha-choice" hidden>
+        <label for="connection-choice" id="choice-label" class="ha-label"></label>
+        <select id="connection-choice"></select>
+      </div>
+
+      <div class="ha-actions">
+        <button id="grant-access" type="button" class="ha-btn" hidden>Grant page access</button>
+        <button id="start-editing" type="button" class="ha-btn ha-btn-primary" hidden>Start annotating</button>
+        <button id="quick-import" type="button" class="ha-btn" hidden>Import .herman file</button>
+      </div>
+    </section>
+
+    <!-- Encrypted .herman passcode prompt -->
+    <section id="passcode-section" class="ha-card" hidden>
+      <div id="passcode-title" class="ha-card-title">Encrypted .herman file</div>
+      <p id="passcode-desc" class="ha-muted"></p>
+      <input id="passcode-input" type="text" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" />
+      <div class="ha-actions">
+        <button id="decrypt-btn" type="button" class="ha-btn ha-btn-primary">Decrypt</button>
+        <button id="decrypt-cancel" type="button" class="ha-btn">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Explicit security consent before pairing -->
+    <section id="consent-section" class="ha-card" hidden>
+      <div id="consent-title" class="ha-card-title">Connect to Hermes server?</div>
+      <dl class="ha-kv">
+        <dt id="consent-server-lbl">Hermes endpoint</dt>
+        <dd id="consent-server" class="ha-mono"></dd>
+        <dt id="consent-site-lbl">Website</dt>
+        <dd id="consent-site"></dd>
+      </dl>
+      <p id="consent-note" class="ha-muted"></p>
+      <div class="ha-actions">
+        <button id="consent-confirm" type="button" class="ha-btn ha-btn-primary">Approve &amp; connect</button>
+        <button id="consent-cancel" type="button" class="ha-btn">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Settings & Multi-site Connections -->
+    <section id="settings-section" class="ha-section" hidden>
+      <h2 id="conns-heading" class="ha-h2">Connected websites</h2>
+      <div id="connection-list" class="ha-list"></div>
+      <div class="ha-actions">
+        <button id="import-btn" type="button" class="ha-btn ha-btn-primary">Import .herman file</button>
+      </div>
+
+      <h2 id="prefs-heading" class="ha-h2">Preferences</h2>
+      <label class="ha-check">
+        <input id="show-diagnostics" type="checkbox" />
+        <span id="diag-label">Show diagnostics in panel</span>
+      </label>
+      <label class="ha-row-select">
+        <span id="lang-label">Language</span>
+        <select id="lang-select">
+          <option value="auto">Auto</option>
+          <option value="en">English</option>
+          <option value="sv">Svenska</option>
+        </select>
+      </label>
+    </section>
+
+    <div id="error" class="ha-error" hidden></div>
+  </main>
+
+  <footer class="ha-footer">
+    <a class="ha-footer-logo-link" href="https://norin.media/" target="_blank" rel="noopener noreferrer" title="Norin Media">
+      <img src="../icons/norin-logo.png" alt="Norin" class="ha-norin-logo" />
+    </a>
+    <div class="ha-footer-links">
+      <span id="about-prefix">Open source</span>
+      <span>·</span>
+      <a href="https://agent-herman.se/" target="_blank" rel="noopener noreferrer">agent-herman.se</a>
+      <span>·</span>
+      <a href="https://norin.media/" target="_blank" rel="noopener noreferrer">norin.media</a>
+    </div>
+  </footer>
+
+  <input type="file" id="file-input" accept=".herman,.agent-herman,.json,application/json" hidden />
+
+  <script src="i18n.js"></script>
+  <script src="crypto.js"></script>
+  <script src="pair.js"></script>
+  <script src="connections.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

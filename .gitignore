@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+*.herman
+*.agent-herman
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+Thumbs.db
+.publish-denylist
